@@ -8,6 +8,8 @@ class Solution:
         # Normalize x, then scale by gamma
         # Return result rounded to 4 decimal places as a list
         x = np.asarray(x, dtype=float)
-        rms = np.sqrt((np.sum(x ** 2) + eps) / len(x))
-        return np.round(x / rms * gamma,4)    
+        s = np.sum(x ** 2)
+        rms = np.sqrt((s + eps) / len(x))
+        x_hat = x / rms
+        return np.round(x_hat * gamma,4)    
 
