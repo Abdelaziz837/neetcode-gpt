@@ -7,10 +7,9 @@ class Solution:
         # Implement RMS Normalization (similar to LayerNorm but without mean centering or beta)
         # Normalize x, then scale by gamma
         # Return result rounded to 4 decimal places as a list
-        s = 0
+        x = np.asarray(x, dtype=float)
+        s = np.sum(x ** 2)
         n = len(x)
-        for i in range(n):
-            s += x[i] ** 2
         rms = np.sqrt((s + eps) / n)
         x_hat = x / rms
         return np.round(x_hat * gamma,4)    
