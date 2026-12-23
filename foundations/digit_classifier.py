@@ -19,7 +19,6 @@ class Solution(nn.Module):
         torch.manual_seed(0)
         # images shape: (batch_size, 784)
         # Return the model's prediction to 4 decimal places
-        images = images.flatten(start_dim=1)
         out = self.model(images)
         return torch.round(out,decimals=4)
 
